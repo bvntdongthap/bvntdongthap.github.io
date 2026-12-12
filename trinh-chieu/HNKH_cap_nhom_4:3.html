@@ -2400,14 +2400,14 @@ const __SRC='<!doctype html>\n'+document.documentElement.outerHTML;
   if(STATIC){const st=document.createElement('style');st.textContent='*,*::before,*::after{transition:none!important;animation-delay:0s!important;animation-duration:0s!important;animation-iteration-count:1!important}';document.head.appendChild(st)}
   // tự nhận diện tỉ lệ màn hình: TV/16:9 giữ 1920×1080; máy chiếu 4:3, 16:10 thì kéo cao khung, nội dung nằm giữa, nền phủ kín
   // tỷ lệ khung hình: 'fs43' (mặc định: khi chiếu toàn màn hình dùng 4:3, cửa sổ thường tự động) | 'auto' | '169' | '43'
-  let RATIO='fs43';try{RATIO=localStorage.getItem('hnkh-ratio')||'fs43'}catch(_){}
-  const RLB={fs43:'Chiếu toàn màn hình: 4:3 · cửa sổ: tự động',auto:'Tự động theo màn hình',169:'Luôn 16:9',43:'Luôn 4:3'};
+  let RATIO='auto';try{RATIO=localStorage.getItem('hnkh-ratio2')||'auto'}catch(_){}if(!['auto','169','43'].includes(RATIO))RATIO='auto';
+  const RLB={auto:'Tự nhận diện màn hình',169:'Luôn 16:9',43:'Luôn 4:3'};let LASTK='';
   function fit(){const fs=!!(document.fullscreenElement||document.webkitFullscreenElement);const emb=typeof EMBED!=='undefined'&&EMBED;
-    let ar=innerWidth/innerHeight;if(!emb){if(RATIO==='43'||(RATIO==='fs43'&&fs))ar=4/3;else if(RATIO==='169')ar=16/9}
+    let ar=innerWidth/innerHeight;if(fs&&!emb&&screen.width&&screen.height)ar=screen.width/screen.height;if(!emb){if(RATIO==='43')ar=4/3;else if(RATIO==='169')ar=16/9}
     let H=1080;if(ar<1.7)H=Math.min(1536,Math.round(1920/Math.max(ar,1.25)));
     stage.style.height=H+'px';stage.style.setProperty('--ex',((H-1080)/2)+'px');document.documentElement.classList.toggle('ar43',H>1300);
-    const s=Math.min(innerWidth/1920,innerHeight/H);stage.style.transform='translate(-50%,-50%) scale('+s+')'}
-  addEventListener('resize',fit);document.addEventListener('fullscreenchange',()=>setTimeout(fit,50));document.addEventListener('webkitfullscreenchange',()=>setTimeout(fit,50));fit();
+    const s=Math.min(innerWidth/1920,innerHeight/H);stage.style.transform='translate(-50%,-50%) scale('+s+')';const k=ar<1.45?'4:3':ar<1.7?'16:10':'16:9';document.documentElement.dataset.ratio=k;if(fs&&!emb&&k+fs!==LASTK&&typeof toast==='function')toast('Đã nhận màn hình '+k+(RATIO==='auto'?' – tự canh khung':' (đang khoá '+RLB[RATIO]+', nhấn T để đổi)'));LASTK=k+fs}
+  addEventListener('resize',fit);const refit=()=>{setTimeout(fit,50);setTimeout(fit,400)};document.addEventListener('fullscreenchange',refit);document.addEventListener('webkitfullscreenchange',refit);try{screen.addEventListener&&screen.addEventListener('change',refit)}catch(_){}fit();
   const fmt=(v,dec,sep)=>{let s=v.toFixed(dec);if(dec)s=s.replace('.',',');if(sep)s=s.replace(/\B(?=(\d{3})+(?!\d))/g,'.');return s};
   const finalNum=el=>{el.style.minWidth='';el.textContent=fmt(parseFloat(el.dataset.count),+(el.dataset.dec||0),!!el.dataset.sep)};
   document.querySelectorAll('.slide [data-count]').forEach(finalNum);
@@ -2592,7 +2592,7 @@ const __SRC='<!doctype html>\n'+document.documentElement.outerHTML;
     else if(((C==='KeyF'||K==='f')&&!mod)||e.key==='F5'){e.preventDefault();if(!EMBED)showTime()}
     else if((C==='KeyN'||K==='n')&&!mod)notes.classList.toggle('on');
     else if((C==='KeyP'||K==='p')&&!mod&&!EMBED)openPresenter();
-    else if((C==='KeyT'||K==='t')&&!mod){const o=['fs43','auto','169','43'];RATIO=o[(o.indexOf(RATIO)+1)%o.length];try{localStorage.setItem('hnkh-ratio',RATIO)}catch(_){}fit();toast('Tỷ lệ khung hình: '+RLB[RATIO]+' (nhấn T để đổi)')}
+    else if((C==='KeyT'||K==='t')&&!mod){const o=['auto','169','43'];RATIO=o[(o.indexOf(RATIO)+1)%o.length];try{localStorage.setItem('hnkh-ratio2',RATIO)}catch(_){}fit();toast('Tỷ lệ khung hình: '+RLB[RATIO]+' (nhấn T để đổi)')}
     else if((C==='KeyL'||K==='l')&&!mod){const on=document.documentElement.classList.toggle('lite');try{localStorage.setItem('hnkh-lite',on?'1':'0')}catch(_){}}
   });
   /* chuột tự ẩn sau 2 giây không di chuyển (không áp dụng khi đang chỉnh sửa, màn thuyết trình) */
