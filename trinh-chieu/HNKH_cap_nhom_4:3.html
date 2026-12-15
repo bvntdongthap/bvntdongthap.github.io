@@ -1942,6 +1942,13 @@ html.editing .slide[data-sid="s18"] .hub .center{scale:1!important}html.editing 
 .slide[data-sid="s24"] .gval{font-size:30px;font-weight:700;color:#e11d2a;margin-top:2px;white-space:nowrap}
 .slide[data-sid="s24"] .gift .lvl{margin-top:8px}
 </style>
+
+<style>
+/* tự nhận máy chiếu: khung 4:3 ở giữa, nền ảnh trải kín hai bên */
+html.pjsafe #stage{overflow:visible!important}
+html.pjsafe .slide>.pbg,html.pjsafe .slide>.cover-bg,html.pjsafe .slide>.cover-shade,html.pjsafe .slide>.sec-bg,html.pjsafe .slide>.sec-photo,html.pjsafe .slide>.honor-glow{left:calc(-1 * var(--exw,0px))!important;right:calc(-1 * var(--exw,0px))!important;width:auto!important}
+html.pjsafe #stage::before{content:"";position:absolute;top:0;bottom:0;left:calc(-1 * var(--exw,0px));right:calc(-1 * var(--exw,0px));background:inherit;z-index:-1}
+</style>
 </head>
 <body>
 <div id="viewport"><div id="stage">
@@ -2404,10 +2411,10 @@ const __SRC='<!doctype html>\n'+document.documentElement.outerHTML;
   let RATIO='auto';try{RATIO=localStorage.getItem('hnkh-ratio2')||'auto'}catch(_){}if(!['auto','169','43'].includes(RATIO))RATIO='auto';
   const RLB={auto:'Tự nhận diện màn hình',169:'Luôn 16:9',43:'Luôn 4:3'};let LASTK='';
   function fit(){const fs=!!(document.fullscreenElement||document.webkitFullscreenElement);const emb=typeof EMBED!=='undefined'&&EMBED;
-    let ar=innerWidth/innerHeight;if(fs&&!emb&&screen.width&&screen.height)ar=screen.width/screen.height;if(!emb){if(RATIO==='43')ar=4/3;else if(RATIO==='169')ar=16/9}
+    let ar=innerWidth/innerHeight;if(fs&&!emb&&screen.width&&screen.height)ar=screen.width/screen.height;const pj=!emb&&RATIO==='auto'&&!!window.__PJ&&ar>1.45;if(!emb){if(RATIO==='43'||pj)ar=4/3;else if(RATIO==='169')ar=16/9}
     let H=1080;if(ar<1.7)H=Math.min(1536,Math.round(1920/Math.max(ar,1.25)));
     stage.style.height=H+'px';stage.style.setProperty('--ex',((H-1080)/2)+'px');document.documentElement.classList.toggle('ar43',H>1300);
-    const s=Math.min(innerWidth/1920,innerHeight/H);stage.style.transform='translate(-50%,-50%) scale('+s+')';const k=ar<1.45?'4:3':ar<1.7?'16:10':'16:9';document.documentElement.dataset.ratio=k;if(fs&&!emb&&k+fs!==LASTK&&typeof toast==='function')toast('Đã nhận màn hình '+k+(RATIO==='auto'?' – tự canh khung':' (đang khoá '+RLB[RATIO]+', nhấn T để đổi)'));LASTK=k+fs}
+    const s=Math.min(innerWidth/1920,innerHeight/H);stage.style.transform='translate(-50%,-50%) scale('+s+')';const exw=Math.max(0,Math.round((innerWidth/s-1920)/2));stage.style.setProperty('--exw',exw+'px');document.documentElement.classList.toggle('pjsafe',exw>2);const k=ar<1.45?'4:3':ar<1.7?'16:10':'16:9';document.documentElement.dataset.ratio=k;if(fs&&!emb&&k+fs!==LASTK&&typeof toast==='function')toast(pj?'Đã nhận máy chiếu '+(window.__PJL||'')+' – nội dung gói gọn khung 4:3, máy chiếu có cắt hai bên cũng không mất chữ':'Đã nhận màn hình '+k+(RATIO==='auto'?' – tự canh khung':' (đang khoá '+RLB[RATIO]+', nhấn T để đổi)'));LASTK=k+fs}
   addEventListener('resize',fit);const refit=()=>{setTimeout(fit,50);setTimeout(fit,400)};document.addEventListener('fullscreenchange',refit);document.addEventListener('webkitfullscreenchange',refit);try{screen.addEventListener&&screen.addEventListener('change',refit)}catch(_){}fit();
   const fmt=(v,dec,sep)=>{let s=v.toFixed(dec);if(dec)s=s.replace('.',',');if(sep)s=s.replace(/\B(?=(\d{3})+(?!\d))/g,'.');return s};
   const finalNum=el=>{el.style.minWidth='';el.textContent=fmt(parseFloat(el.dataset.count),+(el.dataset.dec||0),!!el.dataset.sep)};
@@ -2884,7 +2891,8 @@ const __SRC='<!doctype html>\n'+document.documentElement.outerHTML;
     const fs=!!(document.fullscreenElement||document.webkitFullscreenElement);
     let rm='auto';try{rm=localStorage.getItem('hnkh-ratio2')||'auto'}catch(_){}
     const RL={auto:'Tự nhận diện','169':'Khoá 16:9','43':'Khoá 4:3'};
-    info.innerHTML='Máy tính đang xuất: <em>'+sw+'×'+sh+'</em> · Vùng trình chiếu: <em>'+pw+'×'+ph+'</em><br>Tỉ lệ nhận được: <em>'+k+'</em> · Khung: <em>'+(RL[rm]||rm)+'</em> · '+(fs?'<em>Đang toàn màn hình</em>':'Chưa toàn màn hình (bấm F)');
+    info.innerHTML='Máy tính đang xuất: <em>'+sw+'×'+sh+'</em> · Vùng trình chiếu: <em>'+pw+'×'+ph+'</em><br>Tỉ lệ nhận được: <em>'+k+'</em> · Khung: <em>'+(RL[rm]||rm)+'</em> · '+(fs?'<em>Đang toàn màn hình</em>':'Chưa toàn màn hình (bấm F)')+'<br>Máy chiếu: <em>'+(window.__PJS||'')+'</em>'+(window.__PJ&&rm==='auto'?' → đang gói nội dung khung 4:3':'');
+    if(/chưa cấp quyền/.test(window.__PJS||'')&&'getScreenDetails' in window){info.innerHTML+='<br><button id="kt-perm" style="margin-top:1vmin;font:700 clamp(12px,2vmin,22px) Poppins,sans-serif;color:#0a2a6e;background:#ffc531;border:0;border-radius:999px;padding:.8vmin 2.4vmin;cursor:pointer">Cho phép nhận máy chiếu (chỉ cần 1 lần)</button>';const bt=document.getElementById('kt-perm');bt.onclick=async e=>{e.stopPropagation();try{await window.getScreenDetails();bt.textContent='Đã cho phép – đang nhận máy chiếu…';setTimeout(upd,1200)}catch(_){bt.textContent='Chrome đang chặn: biểu tượng bên trái thanh địa chỉ → Quản lý cửa sổ → Cho phép'}}}
     const t=[];
     t.push('Thấy đủ <b>viền vàng</b> và <b>4 góc trắng</b> sát mép màn chiếu → máy chiếu không cắt hình.');
     t.push('Mất 2 góc bên trái/phải → máy chiếu đang cắt hai bên: chỉnh máy tính xuất <b>1024×768</b>, hoặc Menu máy chiếu → Signal → Aspect → <b>Normal/Auto</b>. Gấp thì bấm <b>T</b> chọn “Luôn 4:3” (nội dung nằm gọn giữa 2 đường nét đứt).');
@@ -2898,6 +2906,27 @@ const __SRC='<!doctype html>\n'+document.documentElement.outerHTML;
   ov.addEventListener('click',e=>e.stopPropagation());
   addEventListener('resize',upd);document.addEventListener('fullscreenchange',()=>setTimeout(upd,150));
   window.__kiemTraMayChieu=tog;
+})();
+</script>
+
+<script>
+/* Tự nhận máy chiếu: đọc tên màn hình (cần quyền "Quản lý cửa sổ" của Chrome/Edge) */
+(function(){if(new URLSearchParams(location.search).has('embed'))return;
+  const RX=/epson|projector|proj\b|benq|optoma|viewsonic|panasonic|\bnec\b|hitachi|maxell|infocus|vivitek|casio|ricoh|christie|barco|\bpj\b|\bdlp\b|lcd ?pj|máy chiếu|sony vpl|vpl-|acer [pxh]\d|boxlight|sharp xg|canon lv/i;
+  const NOT=/\btv\b|television|bravia|monitor|display/i;
+  window.__PJ=false;window.__PJL='';window.__PJS='chưa kiểm tra';
+  let SDX=null;
+  function up(){const c=SDX&&SDX.currentScreen;const lab=(c&&c.label)||'';
+    const pj=!!(c&&!c.isInternal&&RX.test(lab)&&!NOT.test(lab));
+    window.__PJL=lab;window.__PJS=lab?('“'+lab+'”'+(pj?' – là máy chiếu':' – không phải máy chiếu')):'không đọc được tên màn hình';
+    if(pj!==window.__PJ){window.__PJ=pj;dispatchEvent(new Event('resize'))}}
+  async function go(){if(!('getScreenDetails' in window)){window.__PJS='trình duyệt không hỗ trợ (dùng Chrome/Edge)';return}
+    let st='prompt';try{st=(await navigator.permissions.query({name:'window-management'})).state}catch(_){}
+    if(st!=='granted'){window.__PJS='chưa cấp quyền “Quản lý cửa sổ”';return}
+    try{SDX=await window.getScreenDetails();SDX.addEventListener('currentscreenchange',up);SDX.addEventListener('screenschange',up);up()}catch(_){window.__PJS='không đọc được tên màn hình'}}
+  go();
+  try{navigator.permissions.query({name:'window-management'}).then(p=>{p.onchange=()=>{if(p.state==='granted'&&!SDX)go()}}).catch(()=>{})}catch(_){}
+  document.addEventListener('fullscreenchange',()=>setTimeout(up,200));
 })();
 </script>
 </body>
