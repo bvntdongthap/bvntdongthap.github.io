@@ -2325,7 +2325,7 @@ html.editing .slide[data-sid="s18"] .hub .center{scale:1!important}html.editing 
   <input type="file" id="ed-file" accept="image/*" hidden>
   <div class="ed-tip">Bấm vào chữ/số để sửa trực tiếp · bấm vào ảnh rồi “Đổi ảnh” · tự lưu trên máy này</div>
 </div>
-<div id="help">← → chuyển trang · F toàn màn hình · N ghi chú · P màn hình người thuyết trình · L chế độ nhẹ · S chỉnh sửa · T tỷ lệ 4:3/16:9</div>
+<div id="help">← → chuyển trang · F toàn màn hình · N ghi chú · P màn hình người thuyết trình · L chế độ nhẹ · S chỉnh sửa · T tỷ lệ 4:3/16:9 · K kiểm tra máy chiếu</div>
 
 <script>
 /* Lời dẫn 3 mức: 1 Gọn · 2 Chuẩn · 3 Đầy đủ (data-notes). Mức lưu ở localStorage hnkh-notes-lv */
@@ -2828,6 +2828,76 @@ const __SRC='<!doctype html>\n'+document.documentElement.outerHTML;
     const pad=n=>String(n).padStart(2,'0');
     setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$('pv-el').textContent=pad(Math.floor(s/60))+':'+pad(s%60);const d=new Date();$('pv-clock').textContent=pad(d.getHours())+':'+pad(d.getMinutes())},500);
   }
+})();
+</script>
+
+<style>
+#kt-mc{position:fixed;inset:0;z-index:2147483000;display:none;background:#0a2a6e;color:#fff;font-family:Poppins,"Be Vietnam Pro",system-ui,sans-serif;overflow:hidden;cursor:default}
+#kt-mc.on{display:block}
+#kt-mc .kb{position:absolute;inset:0;border:4px solid #ffc531;box-sizing:border-box}
+#kt-mc .kc{position:absolute;width:12vmin;height:12vmin;border:0 solid #fff;box-sizing:border-box}
+#kt-mc .kc b{position:absolute;font-weight:700;font-size:clamp(12px,2vmin,22px);line-height:1.2;color:#fff;white-space:nowrap}
+#kt-mc .tl{left:10px;top:10px;border-left-width:6px;border-top-width:6px}#kt-mc .tl b{left:14px;top:12px}
+#kt-mc .tr{right:10px;top:10px;border-right-width:6px;border-top-width:6px}#kt-mc .tr b{right:14px;top:12px}
+#kt-mc .bl{left:10px;bottom:10px;border-left-width:6px;border-bottom-width:6px}#kt-mc .bl b{left:14px;bottom:12px}
+#kt-mc .br{right:10px;bottom:10px;border-right-width:6px;border-bottom-width:6px}#kt-mc .br b{right:14px;bottom:12px}
+#kt-mc .k43{position:absolute;top:0;bottom:0;left:50%;height:100%;aspect-ratio:4/3;max-width:100%;transform:translateX(-50%);border-left:3px dashed #7fb2ff;border-right:3px dashed #7fb2ff;box-sizing:border-box}
+#kt-mc .k43 i{position:absolute;bottom:16%;left:10px;font-size:clamp(11px,1.7vmin,18px);font-weight:600;color:#bcd4ff;font-style:normal}
+#kt-mc .kx{position:absolute;left:50%;top:50%;width:8vmin;height:8vmin;transform:translate(-50%,-50%)}
+#kt-mc .kx:before,#kt-mc .kx:after{content:"";position:absolute;background:#fff}
+#kt-mc .kx:before{left:50%;top:0;width:3px;height:100%;transform:translateX(-50%)}
+#kt-mc .kx:after{left:0;top:50%;width:100%;height:3px;transform:translateY(-50%)}
+#kt-mc .kn{position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);width:min(76vw,920px);text-align:center;background:rgba(4,18,60,.86);border-radius:18px;padding:2.2vmin 3vmin;box-shadow:0 0 0 2px rgba(255,255,255,.15);box-sizing:border-box}
+#kt-mc h3{margin:0 0 1vmin;font-weight:700;font-size:clamp(18px,3.4vmin,40px);line-height:1.2;color:#ffc531}
+#kt-mc .kv{font-weight:600;font-size:clamp(13px,2.2vmin,26px);line-height:1.45}
+#kt-mc .kv em{font-style:normal;color:#ffc531}
+#kt-mc .kh{margin:1.2vmin 0 0;padding-left:1.2em;font-size:clamp(11px,1.8vmin,20px);line-height:1.45;color:#d6e2ff;text-align:left}
+#kt-mc .kh li{margin:.4vmin 0}
+#kt-mc .kh b{color:#fff}
+#kt-mc .kf{display:flex;gap:2vmin;justify-content:center;margin-top:1.4vmin}
+#kt-mc .kf .s{width:14vmin;height:6vmin;border-radius:6px}
+#kt-mc .kf .f1{background:repeating-linear-gradient(90deg,#fff 0 1px,#000 1px 2px)}
+#kt-mc .kf .f2{background:repeating-linear-gradient(90deg,#fff 0 2px,#000 2px 4px)}
+#kt-mc .kf .f3{background:repeating-linear-gradient(0deg,#fff 0 1px,#000 1px 2px)}
+#kt-mc .kf span{display:block;font-size:clamp(10px,1.5vmin,16px);font-weight:500;color:#bcd4ff;margin-top:.4vmin}
+#kt-mc .kq{position:absolute;left:50%;bottom:4vmin;transform:translateX(-50%);font-weight:600;font-size:clamp(11px,1.8vmin,20px);color:#fff;background:rgba(255,197,49,.22);padding:.6vmin 2vmin;border-radius:999px;white-space:nowrap}
+</style>
+<div id="kt-mc" aria-hidden="true">
+  <div class="k43"><i>Vùng 4:3</i></div>
+  <div class="kb"></div>
+  <div class="kc tl"><b>Góc trên trái</b></div><div class="kc tr"><b>Góc trên phải</b></div>
+  <div class="kc bl"><b>Góc dưới trái</b></div><div class="kc br"><b>Góc dưới phải</b></div>
+  <div class="kn">
+    <h3>Kiểm tra máy chiếu</h3>
+    <div class="kv" id="kt-info"></div>
+    <div class="kf"><div><div class="s f1"></div><span>Sọc 1 điểm ảnh</span></div><div><div class="s f2"></div><span>Sọc 2 điểm ảnh</span></div><div><div class="s f3"></div><span>Sọc ngang</span></div></div>
+    <ul class="kh" id="kt-tip"></ul>
+  </div>
+  <div class="kq">Bấm K hoặc Esc để quay lại bài chiếu</div>
+</div>
+<script>
+(function(){if(new URLSearchParams(location.search).has('embed'))return;
+  const ov=document.getElementById('kt-mc'),info=document.getElementById('kt-info'),tip=document.getElementById('kt-tip');
+  function upd(){if(!ov.classList.contains('on'))return;
+    const w=innerWidth,h=innerHeight,d=devicePixelRatio||1,pw=Math.round(w*d),ph=Math.round(h*d);
+    const sw=Math.round(screen.width*d),sh=Math.round(screen.height*d),ar=w/h,k=ar<1.45?'4:3':ar<1.7?'16:10':'16:9';
+    const fs=!!(document.fullscreenElement||document.webkitFullscreenElement);
+    let rm='auto';try{rm=localStorage.getItem('hnkh-ratio2')||'auto'}catch(_){}
+    const RL={auto:'Tự nhận diện','169':'Khoá 16:9','43':'Khoá 4:3'};
+    info.innerHTML='Máy tính đang xuất: <em>'+sw+'×'+sh+'</em> · Vùng trình chiếu: <em>'+pw+'×'+ph+'</em><br>Tỉ lệ nhận được: <em>'+k+'</em> · Khung: <em>'+(RL[rm]||rm)+'</em> · '+(fs?'<em>Đang toàn màn hình</em>':'Chưa toàn màn hình (bấm F)');
+    const t=[];
+    t.push('Thấy đủ <b>viền vàng</b> và <b>4 góc trắng</b> sát mép màn chiếu → máy chiếu không cắt hình.');
+    t.push('Mất 2 góc bên trái/phải → máy chiếu đang cắt hai bên: chỉnh máy tính xuất <b>1024×768</b>, hoặc Menu máy chiếu → Signal → Aspect → <b>Normal/Auto</b>. Gấp thì bấm <b>T</b> chọn “Luôn 4:3” (nội dung nằm gọn giữa 2 đường nét đứt).');
+    t.push('Sọc 1 điểm ảnh bị lem thành mảng xám → hình đang bị co giãn: cho máy tính xuất <b>đúng độ phân giải gốc</b> của máy chiếu, rồi xoay vòng <b>Focus</b> trên ống kính đến khi sọc rõ.');
+    if(!fs)t.push('Bấm <b>F</b> để chiếu toàn màn hình rồi kiểm tra mới chính xác.');
+    tip.innerHTML=t.map(x=>'<li>'+x+'</li>').join('');}
+  function tog(on){ov.classList.toggle('on',on);ov.setAttribute('aria-hidden',on?'false':'true');upd()}
+  addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t&&(t.isContentEditable||/INPUT|TEXTAREA|SELECT/.test(t.tagName)))return;
+    if(e.code==='KeyK'||e.key==='k'||e.key==='K'){e.preventDefault();e.stopImmediatePropagation();tog(!ov.classList.contains('on'))}
+    else if(ov.classList.contains('on')){if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();tog(false)}else if(e.code!=='KeyF'){e.stopImmediatePropagation()}}},true);
+  ov.addEventListener('click',e=>e.stopPropagation());
+  addEventListener('resize',upd);document.addEventListener('fullscreenchange',()=>setTimeout(upd,150));
+  window.__kiemTraMayChieu=tog;
 })();
 </script>
 </body>
