@@ -1450,7 +1450,7 @@ h2 .gold{text-decoration:none!important;background-image:linear-gradient(100deg,
 .slide[data-sid="s20"]>.eyebrow,.slide[data-sid="s20"]>h2,.slide[data-sid="s20"] .now,.slide[data-sid="s21"] .thanks{background:rgba(6,26,82,.42)!important;-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border:1.5px solid rgba(255,255,255,.28)!important}
 .slide[data-sid="s20"] h1.gold,.slide[data-sid="s21"] h1.gold{filter:drop-shadow(0 4px 14px rgba(0,0,0,.55))!important}
 html.lite .slide:has(>.pbg) .card,html.lite .slide:has(>.pbg)>h2,html.lite .slide:has(>.pbg)>.eyebrow{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.88)!important}
-html.lite .slide:is([data-sid="s20"],[data-sid="s21"])>h2,html.lite .slide:is([data-sid="s20"],[data-sid="s21"])>.eyebrow,html.lite .slide[data-sid="s20"] .now,html.lite .slide[data-sid="s21"] .thanks{background:rgba(6,26,82,.86)!important}
+html.lite .slide:is([data-sid="s20"],[data-sid="s21"])>h2,html.lite .slide:is([data-sid="s20"],[data-sid="s21"])>.eyebrow,html.lite .slide[data-sid="s20"] .now{background:rgba(6,26,82,.86)!important}
 
 /* ===== vòng chỉnh sau soát ===== */
 .prot{background-image:linear-gradient(175deg,#ffd84d 0%,#f5a800 40%,#c47a00 72%,#8a5200 100%)!important;-webkit-text-stroke:1.5px #5e3800!important}
@@ -1948,6 +1948,17 @@ html.editing .slide[data-sid="s18"] .hub .center{scale:1!important}html.editing 
 html.pjsafe #stage{overflow:visible!important}
 html.pjsafe .slide>.pbg,html.pjsafe .slide>.cover-bg,html.pjsafe .slide>.cover-shade,html.pjsafe .slide>.sec-bg,html.pjsafe .slide>.sec-photo,html.pjsafe .slide>.honor-glow{left:calc(-1 * var(--exw,0px))!important;right:calc(-1 * var(--exw,0px))!important;width:auto!important}
 html.pjsafe #stage::before{content:"";position:absolute;top:0;bottom:0;left:calc(-1 * var(--exw,0px));right:calc(-1 * var(--exw,0px));background:inherit;z-index:-1}
+</style>
+
+<style>
+/* Trang Cảm ơn: không khung, thấy rõ cả gia đình phía sau; chữ đọc rõ nhờ bóng chữ */
+#stage .slide[data-sid="s21"] .thanks,html.lite #stage .slide[data-sid="s21"] .thanks{background:none!important;box-shadow:none!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#stage .slide[data-sid="s21"]>.pbg{--ov:radial-gradient(ellipse 46% 30% at 50% 47%,rgba(6,26,82,.38),rgba(6,26,82,0) 100%),linear-gradient(180deg,rgba(6,26,82,.22) 0%,rgba(6,26,82,0) 30%,rgba(6,26,82,0) 70%,rgba(6,26,82,.32) 100%)!important}
+#stage .slide[data-sid="s21"] .thanks .hello{font-weight:600!important}
+#stage .slide[data-sid="s21"] .thanks .sub{font-weight:500!important}
+#stage .slide[data-sid="s21"] .thanks :is(.hello,.sub){text-shadow:0 2px 3px rgba(0,0,0,.7),0 4px 22px rgba(0,0,0,.65)!important}
+#stage .slide[data-sid="s21"] .thanks h1{text-shadow:0 3px 4px rgba(0,0,0,.55),0 6px 30px rgba(0,0,0,.6)!important}
+#stage .slide[data-sid="s21"] .wish span,html.lite #stage .slide[data-sid="s21"] .wish span{background:rgba(6,26,82,.5)!important;border-color:rgba(255,255,255,.5)!important}
 </style>
 </head>
 <body>
